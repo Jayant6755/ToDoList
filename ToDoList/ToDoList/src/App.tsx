@@ -4,6 +4,7 @@ import { ListChecks } from "lucide-react";
 import TodoInput from "./Pages/ToDoInput";
 import TodoList from "./Pages/ToDolist";
 import { useTodos } from "./hooks/useTodos";
+import { useLocation } from "react-router-dom";
 
 type Filter = "all" | "active" | "completed";
 
@@ -37,6 +38,9 @@ const Index = () => {
     return true;
   });
 
+  const location = useLocation();
+  const username = location.state?.username || ""; 
+
   return (
     <div className="min-h-screen bg-orange-100 text-foreground">
       <div className="mx-auto max-w-lg px-4 py-12">
@@ -46,12 +50,21 @@ const Index = () => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 text-center"
         >
-          <div className="inline-flex items-center gap-2 mb-2">
-            <ListChecks className="h-8 w-8 text-red-800" />
-            <h1 className="font-display text-4xl font-bold text-foreground tracking-tight">
-              My Tasks
-            </h1>
-          </div>
+          <div className="mb-8">
+  <div className="inline-flex items-center gap-3 mb-3">
+   
+
+    <h1 className="font-display text-4xl font-bold text-foreground tracking-tight">
+      Welcome, <span className="text-red-800">{username?.trim().split(/\s+/)[0]}</span>
+    </h1>
+  </div>
+
+  <p className="text-lg font-medium text-foreground/80 mt-1">
+    Got something to do? Let's turn your plans into progress.
+  </p>
+
+
+</div>
           <p className="text-muted-foreground text-sm">
             {remaining} task{remaining !== 1 ? "s" : ""} remaining
           </p>
@@ -71,7 +84,7 @@ const Index = () => {
                 onClick={() => setFilter(f.key)}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                   filter === f.key
-                    ? "bg-card text-foreground shadow-sm"
+                    ? "bg-green-500 text-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >

@@ -19,6 +19,7 @@ const Login = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [name, setName] = useState("");
 
 
   interface LoginResponse {
@@ -52,12 +53,14 @@ const Login = () => {
         setErrorMessage(data.message ?? "Login failed. Please try again.");
         return;
       }
+      setName(data.user.username ?? "");
+     
 
       setSuccessMessage(data.message ?? "Login successful.");
       
      
       setTimeout(() => {
-        navigate(`/home/${data.user.id}`);
+        navigate(`/home/${data.user.id}`, { state: { username: data.user.username } });
       }, 1000);
     } catch (error) {
       console.error("Error logging in:", error);
@@ -66,6 +69,7 @@ const Login = () => {
       setIsSubmitting(false);
     }
   };
+  
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f7f4ef] px-4 py-10 text-[#25251f]">
