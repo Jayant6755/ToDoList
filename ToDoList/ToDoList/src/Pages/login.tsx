@@ -19,7 +19,7 @@ const Login = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [name, setName] = useState("");
+  
 
 
   interface LoginResponse {
@@ -53,7 +53,7 @@ const Login = () => {
         setErrorMessage(data.message ?? "Login failed. Please try again.");
         return;
       }
-      setName(data.user.username ?? "");
+      
      
 
       setSuccessMessage(data.message ?? "Login successful.");

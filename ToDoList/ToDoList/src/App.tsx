@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ListChecks } from "lucide-react";
+
 import TodoInput from "./Pages/ToDoInput";
 import TodoList from "./Pages/ToDolist";
 import { useTodos } from "./hooks/useTodos";
