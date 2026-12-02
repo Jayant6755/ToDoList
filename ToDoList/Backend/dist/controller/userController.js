@@ -4,13 +4,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.loginUser = void 0;
-const bcrypt_1 = __importDefault(require("bcrypt"));
 const usermodel_1 = __importDefault(require("../models/usermodel"));
 const loginUser = async (req, res) => {
     try {
-        console.info('Login request received');
         const body = req.body;
-        console.log('Request Body:', body);
         if (!body || typeof body !== 'object' || Array.isArray(body)) {
             return res.status(400).json({ message: 'Username and password are required' });
         }
@@ -22,7 +19,7 @@ const loginUser = async (req, res) => {
             return res.status(400).json({ message: 'Username and password are required' });
         }
         const user = await usermodel_1.default.findOne({ username: username.trim() });
-        if (!user || !(await bcrypt_1.default.compare(password, user.password))) {
+        if (!user || user.password !== password) {
             return res.status(401).json({ message: 'Invalid username or password' });
         }
         return res.status(200).json({
