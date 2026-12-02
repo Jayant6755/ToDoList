@@ -23,7 +23,7 @@ function toTodo(task: ApiTodo): Todo {
   };
 }
 
-const API_URL = "http://localhost:5000/api/user";
+const API_URL = "https://todolist-2-2akw.onrender.com/api/user";
 
 export function useTodos() {
   const { id: userId } = useParams<{ id: string }>();
