@@ -43,7 +43,7 @@ if (!id || id === "undefined") {
         <p className="text-lg mb-6">We couldn't find your user ID.</p>
 
         <button
-          onClick={() => navigate("/login", { replace: true })}
+          onClick={() => navigate("/", { replace: true })}
           className="px-6 py-3 rounded-xl bg-red-800 text-white font-semibold hover:bg-red-900 transition-colors"
         >
           Back to Login
