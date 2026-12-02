@@ -54,7 +54,7 @@ const Login = () => {
         return;
       }
       
-     
+     console.log("Login successful:", data);
 
       setSuccessMessage(data.message ?? "Login successful.");
       
