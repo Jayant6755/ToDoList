@@ -5,6 +5,8 @@ import TodoInput from "./Pages/ToDoInput";
 import TodoList from "./Pages/ToDolist";
 import { useTodos } from "./hooks/useTodos";
 import { useLocation } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 
 type Filter = "all" | "active" | "completed";
 
@@ -13,6 +15,9 @@ const filters: { key: Filter; label: string }[] = [
   { key: "active", label: "Active" },
   { key: "completed", label: "Done" },
 ];
+const navigate = useNavigate();
+const {id} = useParams<{ id: string }>();
+
 
 const Index = () => {
   const {
@@ -29,8 +34,24 @@ const Index = () => {
   } = useTodos();
   const [filter, setFilter] = useState<Filter>("all");
   
+  
+if (!id || id === "undefined") {
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-orange-100 text-foreground">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold mb-4">Oops!</h1>
+        <p className="text-lg mb-6">We couldn't find your user ID.</p>
 
- 
+        <button
+          onClick={() => navigate("/login", { replace: true })}
+          className="px-6 py-3 rounded-xl bg-red-800 text-white font-semibold hover:bg-red-900 transition-colors"
+        >
+          Back to Login
+        </button>
+      </div>
+    </div>
+  );
+}
 
   const filtered = todos.filter((t) => {
     if (filter === "active") return !t.completed;
