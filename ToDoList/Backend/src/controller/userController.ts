@@ -31,11 +31,11 @@ export const loginUser = async (req: Request, res: Response) => {
     if (!user || user.password !== password) {
       return res.status(401).json({ message: 'Invalid username or password' });
     }
-
+    
     return res.status(200).json({
       message: 'Login successful',
-      id: user._id,
       user: {
+        id: user._id,
         username: user.username,
       },
     });
